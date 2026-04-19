@@ -1,0 +1,528 @@
+\chapter{User Requirements \\
+\small{\textit{-- Billy Ye and Vincent Sun}}}
+\index{introduction} 
+\index{Chapter!Requirements}
+\label{Chapter::Requirements}
+
+\section{Description}
+\hspace{2em} The client is a well-funded start-up aiming to create a comprehensive, on-demand meal delivery service for breakfast, lunch, dinner, and snacks.
+Meals must arrive hot and on time, and the system needs to manage
+customer food preferences and dietary restrictions. The start-up has
+acquired a large manufacturing facility to convert into a kitchen. The primary goal of this project is to design a software control
+system that maximizes food utilization and minimizes waste, ensuring the
+entire operation is efficient and profitable.
+
+\section{Stakeholders}
+\begin{itemize}
+    \item Delivery drivers, customer, CEO, investors, suppliers, and chefs
+\end{itemize}
+\newpage
+\subsection{First Major User Group Requirements (Customers)}
+\begin{enumerate}
+    \item Dietary Profile Creation: The system shall allow users to specify allergies (e.g., nuts, gluten) and dietary preferences (e.g., Vegan, Halal) during registration.
+    \item Menu Filtering: The system shall automatically filter or label menu items based on the user's saved dietary profile.
+    \item Real-Time Order Tracking: The system shall provide a live map view showing the driver's location once the order is out for delivery.
+    \item Scheduled Ordering: The system shall allow users to pre-order meals for specific time slots (breakfast, lunch, or dinner) up to 7 days in advance.
+    \item Secure Payment Integration: The system shall support multiple secure payment methods, including credit/debit cards and digital wallets (Apple Pay/Google Pay).
+    \item Order History \& Reordering: The system shall maintain a history of past orders and allow users to "Reorder" a previous meal with a single click.
+    \item Estimated Delivery Time (ETA): The system shall provide an accurate ETA before the user confirms the order, calculated based on kitchen load and driver availability.
+    \item Push Notifications: The system shall send automated alerts when the meal is "Being Prepared," "Out for Delivery," and "Delivered."
+    \item Rating and Feedback: The system shall prompt the user to rate the meal quality and delivery speed after the order is completed.
+    \item Subscription Management: The system shall allow users to sign up for weekly or monthly meal plans at a discounted rate.
+\end{enumerate}
+
+\subsection{Second Major User Group Requirements (Chefs)}
+\begin{enumerate}
+    \item Incoming Order Display: The system shall display a real-time queue of incoming orders sorted by priority and pickup time
+    \item Order Status Update: The system shall allow kitchen staff to update the status of an order (e.g., "Preparing," "Ready for Pickup") to notify drivers and customers
+    \item Inventory \& Stock Management: The system shall allow chefs to mark ingredients or menu items as "Out of Stock" to immediately prevent further orders of those items
+    \item Waste Recording: The system shall provide an interface for staff to log wasted food items and quantities to track utilization metrics.
+    \item Recipe \& Portion View: The system shall display standard recipe instructions and portion sizes for selected menu items to ensure consistency.
+\end{enumerate}
+
+\subsection{Administrative \& Management Group Requirements }
+\begin{enumerate}
+    \item Inventory \& Waste Management: The system shall track ingredient levels in real-time and alert managers when stock is low to minimize food waste and ensure availability.
+    \item Driver Dispatch Oversight: The system shall provide an administrative dashboard to monitor all active delivery drivers' locations and current workload.
+    \item Financial Reporting: The system shall generate daily, weekly, and monthly revenue reports, including breakdowns by meal type and delivery zone.
+    \item Menu \& Pricing Control: The system shall allow administrators to update menu items, prices, and "out of stock" statuses instantly across all user platforms.
+    \item Customer Support Portal: The system shall provide a management interface to review customer complaints, process refunds, and view order logs for troubleshooting.
+\end{enumerate}
+
+\subsection{Constraints}
+\begin{enumerate}
+    \item The mobile application must be cross-platform compatible, functioning on both iOS and Android devices.
+    \item The system shall enforce a "Maximum Delivery Time" of 45 minutes from the moment a meal leaves the kitchen to ensure food remains at a safe temperature.
+    \item The dietary, location, and transaction data must be protected to ensure the data privacy of users.
+\end{enumerate}
+
+\subsection{Conflicts}
+\begin{enumerate}
+    \item Customers vs. Chef
+    \begin{itemize}
+        \item \textbf{Conflict:} Customers often want to modify their dishes to fit their cravings or dietary restrictions. However, chefs want to follow the exact recipe and instructions of the dish to maintain food quality and expectations.
+        \item \textbf{Resolution:} To ensure that both opinions are respected without being too unreasonable, the system will include a special instruction section where a selection of commonly accepted modifications accepted, additional instructions may also be added with a warning of additional fees to respect the workload of the chefs.
+    \end{itemize}
+    \item Customer vs. CEO 
+    \begin{itemize}
+        \item \textbf{Conflict:} Customers may want their food to be delivered as fast as possible, but also want to have low fees, but the CEO and management want to maximize profit and minimize operation costs.
+        \item \textbf{Resolution:} In this situation, the phrase "the customer is always right" is somewhat applicable. However, it is important to note that operating fees for maintaining the restaurant are also vital to the business. A possible solution to this is to create delivery options, standard and priority, to satisfy those who don't mind paying a little extra to receive their order faster.
+    \end{itemize}
+    \item Chef vs. CEO 
+    \begin{itemize}
+        \item \textbf{Conflict:} Chefs prefer a predictable volume of orders and strict closing times but the CEO wants to continue to accept orders to make a larger profit margin.
+        \item \textbf{Resolution:} For this scenario, the CEO is the unreasonable one since chefs also require breaks and an orderly schedule. For this, the system shall enforce a strict cutoff once the order goes above a specific limit, and estimated deliver times will increase accordingly based on the order load. It should also provide a strict cutoff for orders before closing periods. This protects chefs from being overwhelmed while also ensuring that the restaurant is earning money.
+    \end{itemize}
+\end{enumerate}
+
+% UR Table
+Table \ref{Table::RequirementsUser} outlines the initial functional requirements and constraints elicited from the stakeholders prior to formal clarity and verifiability testing.
+\begin{longtable}{|p{7.4cm}|p{1.3cm}|p{1.8cm}|p{1.2cm}|p{1.5cm}|p{1.5cm}|}
+\caption{User Requirements Table \index{Tables!User Requirements} \label{Table::RequirementsUser}} \\ \hline
+\textbf{ID \& Requirement Statement} & \textbf{Use Case} & \textbf{Need} & \textbf{Priority} & \textbf{Stability} & \textbf{Source} \\ \hline
+\endhead
+
+% ==========================================
+% CUSTOMER REQUIREMENTS (First Major Group)
+% ==========================================
+
+% --- Customer Req 1 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfDietProf}]
+\RequirementLabel{reqkFunctional}{reqfDietProf}
+The system shall allow users to specify allergies (e.g., nuts, gluten) and dietary preferences (e.g., Vegan, Halal) during registration. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Customer Group \\ \hline
+
+% --- Customer Req 2 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfMenuFilt}]
+\RequirementLabel{reqkFunctional}{reqfMenuFilt}
+The system shall automatically filter or label menu items based on the user's saved dietary profile. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Customer Group \\ \hline
+
+% --- Customer Req 3 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfOrderTrack}]
+\RequirementLabel{reqkFunctional}{reqfOrderTrack}
+The system shall provide a live map view showing the driver's location once the order is out for delivery. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & Medium & Varies & Customer Group \\ \hline
+
+% --- Customer Req 4 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfSchedOrder}]
+\RequirementLabel{reqkFunctional}{reqfSchedOrder}
+The system shall allow users to pre-order meals for specific time slots (breakfast, lunch, or dinner) up to 7 days in advance. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Medium & Stable & Customer Group \\ \hline
+
+% --- Customer Req 5 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfSecurePay}]
+\RequirementLabel{reqkFunctional}{reqfSecurePay}
+The system shall support multiple secure payment methods, including credit/debit cards and digital wallets. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Customer Group \\ \hline
+
+% --- Customer Req 6 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfReorder}]
+\RequirementLabel{reqkFunctional}{reqfReorder}
+The system shall maintain a history of past orders and allow users to "Reorder" a previous meal with a single click. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Low & Stable & Customer Group \\ \hline
+
+% --- Customer Req 7 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfETA}]
+\RequirementLabel{reqkFunctional}{reqfETA}
+The system shall provide an accurate ETA before the user confirms the order, calculated based on kitchen load and driver availability. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Varies & Customer Group \\ \hline
+
+% --- Customer Req 8 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfPushNotif}]
+\RequirementLabel{reqkFunctional}{reqfPushNotif}
+The system shall send automated alerts when the meal is "Being Prepared," "Out for Delivery," and "Delivered." \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Customer Group \\ \hline
+
+% --- Customer Req 9 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfRating}]
+\RequirementLabel{reqkFunctional}{reqfRating}
+The system shall prompt the user to rate the meal quality and delivery speed after the order is completed. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Low & Stable & Customer Group \\ \hline
+
+% --- Customer Req 10 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfSubPlan}]
+\RequirementLabel{reqkFunctional}{reqfSubPlan}
+The system shall allow users to sign up for weekly or monthly meal plans at a discounted rate. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{could} & Low & Stable & Customer Group \\ \hline
+
+
+% ==========================================
+% CHEF REQUIREMENTS (Second Major Group)
+% ==========================================
+
+% --- Chef Req 1 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfOrderDisp}]
+\RequirementLabel{reqkFunctional}{reqfOrderDisp}
+The system shall display a real-time queue of incoming orders sorted by priority and pickup time. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Chef Group \\ \hline
+
+% --- Chef Req 2 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfStatusUpd}]
+\RequirementLabel{reqkFunctional}{reqfStatusUpd}
+The system shall allow kitchen staff to update the status of an order (e.g., "Preparing," "Ready for Pickup") to notify drivers and customers. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Chef Group \\ \hline
+
+% --- Chef Req 3 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfOutOfStock}]
+\RequirementLabel{reqkFunctional}{reqfOutOfStock}
+The system shall allow chefs to mark ingredients or menu items as "Out of Stock" to immediately prevent further orders of those items. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Chef Group \\ \hline
+
+% --- Chef Req 4 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfWasteLog}]
+\RequirementLabel{reqkFunctional}{reqfWasteLog}
+The system shall provide an interface for staff to log wasted food items and quantities to track utilization metrics. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Medium & Stable & Chef Group \\ \hline
+
+% --- Chef Req 5 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfRecipeView}]
+\RequirementLabel{reqkFunctional}{reqfRecipeView}
+The system shall display standard recipe instructions and portion sizes for selected menu items to ensure consistency. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Medium & Stable & Chef Group \\ \hline
+
+
+% ==========================================
+% ADMIN / MANAGEMENT REQUIREMENTS
+% ==========================================
+
+% --- Admin Req 1 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfInvTrack}]
+\RequirementLabel{reqkFunctional}{reqfInvTrack}
+The system shall track ingredient levels in real-time and alert managers when stock is low to minimize food waste and ensure availability. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Medium & Varies & Admin Group \\ \hline
+
+% --- Admin Req 2 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfDispatch}]
+\RequirementLabel{reqkFunctional}{reqfDispatch}
+The system shall provide an administrative dashboard to monitor all active delivery drivers' locations and current workload. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Admin Group \\ \hline
+
+% --- Admin Req 3 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfFinReport}]
+\RequirementLabel{reqkFunctional}{reqfFinReport}
+The system shall generate daily, weekly, and monthly revenue reports, including breakdowns by meal type and delivery zone. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Admin Group \\ \hline
+
+% --- Admin Req 4 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfMenuCtrl}]
+\RequirementLabel{reqkFunctional}{reqfMenuCtrl}
+The system shall allow administrators to update menu items, prices, and "out of stock" statuses instantly across all user platforms. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Admin Group \\ \hline
+
+% --- Admin Req 5 ---
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfSupport}]
+\RequirementLabel{reqkFunctional}{reqfSupport}
+The system shall provide a management interface to review customer complaints, process refunds, and view order logs for troubleshooting. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Admin Group \\ \hline
+
+
+% ==========================================
+% CONSTRAINTS
+% ==========================================
+
+% --- Constraint 1 ---
+\begin{reqkConstraint}[\RequirementName{reqkConstraint}{reqcCrossPlat}]
+\RequirementLabel{reqkConstraint}{reqcCrossPlat}
+The mobile application must be cross-platform compatible, functioning on both iOS and Android devices. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkConstraint} 
+& & \gls{must} & High & Stable & Constraints \\ \hline
+
+% --- Constraint 2 ---
+\begin{reqkConstraint}[\RequirementName{reqkConstraint}{reqcMaxTime}]
+\RequirementLabel{reqkConstraint}{reqcMaxTime}
+The system shall enforce a "Maximum Delivery Time" of 45 minutes from the moment a meal leaves the kitchen to ensure food remains at a safe temperature. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkConstraint} 
+& & \gls{must} & High & Stable & Constraints \\ \hline
+
+% --- Constraint 3 ---
+\begin{reqkConstraint}[\RequirementName{reqkConstraint}{reqcDataPriv}]
+\RequirementLabel{reqkConstraint}{reqcDataPriv}
+The dietary, location, and transaction data must be protected to ensure the data privacy of users. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkConstraint} 
+& & \gls{must} & High & Stable & Constraints \\ \hline
+\end{longtable}
+
+\subsection{AI Requirement Analysis and Improvements}
+To ensure compliance with IEEE 29148 guidelines, the initial user requirements were processed through an AI engine to identify ambiguity, missing constraints, and testability issues. The following major improvements were implemented in the revised requirements table:
+
+\begin{itemize}
+    \item \textbf{Removal of Ambiguous Adjectives:} Terms like ``accurate ETA'' (reqfETA) and ``when stock is low'' (reqfInvTrack) were flagged as untestable. These were rewritten to include specific, mathematical constraints (e.g., ``margin of error of +/- 5 minutes'' and ``falls below its pre-defined minimum threshold'').
+    \item \textbf{Clarification of Actors and Triggers:} Several requirements lacked specific triggers. For example, \textbf{reqfOrderTrack} simply stated the map view would show when the order was ``out for delivery.'' It was improved to define the specific system state change and the GPS refresh rate (every 15 seconds) required for testability.
+    \item \textbf{System-Level Verifiability:} Constraints such as \textbf{reqcDataPriv} originally stated data must be ``protected.'' The AI identified this as too broad and rewrote it to specify an exact security standard (AES-256 encryption) to allow QA engineers to perform a definitive pass/fail security audit.
+\end{itemize}
+
+Table \ref{Table::ImprovedRequirements} reflects the refined, highly testable requirements resulting from this analysis.
+\begin{longtable}{|p{7.4cm}|p{1.3cm}|p{1.8cm}|p{1.2cm}|p{1.5cm}|p{1.5cm}|}
+\caption{Improved User Requirements Table (Post-AI Analysis)
+\index{Tables!Improved Requirements}
+\label{Table::ImprovedRequirements}} \\ \hline
+\textbf{ID \& Improved Requirement Statement} & \textbf{Use Case} & \textbf{Need} & \textbf{Priority} & \textbf{Stability} & \textbf{Source} \\ \hline
+\endhead
+
+% ==========================================
+% CUSTOMER REQUIREMENTS (First Major Group)
+% ==========================================
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfDietProf}]
+\RequirementLabel{reqkFunctional}{reqfDietProf}
+The system shall provide a multi-select interface during user registration to capture and save specific allergies and dietary preferences to the user's database profile. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Customer Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfMenuFilt}]
+\RequirementLabel{reqkFunctional}{reqfMenuFilt}
+The system shall visually hide or distinctly tag menu items that contain ingredients conflicting with the user's active dietary profile upon rendering the menu UI. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Customer Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfOrderTrack}]
+\RequirementLabel{reqkFunctional}{reqfOrderTrack}
+The system shall display a geographic map interface with GPS coordinates of the assigned driver, refreshing at least every 15 seconds, once the order status changes to 'Out for Delivery'. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & Medium & Varies & Customer Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfSchedOrder}]
+\RequirementLabel{reqkFunctional}{reqfSchedOrder}
+The system shall allow authenticated users to schedule an order for a predefined 30-minute delivery window up to 168 hours (7 days) in advance. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Medium & Stable & Customer Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfSecurePay}]
+\RequirementLabel{reqkFunctional}{reqfSecurePay}
+The system shall process financial transactions using PCI-DSS compliant payment gateways, supporting standard credit/debit cards and mobile wallets. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Customer Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfReorder}]
+\RequirementLabel{reqkFunctional}{reqfReorder}
+The system shall provide a 'Reorder' action within the order history that automatically populates the user's cart with the identical items and modifications from the selected previous order. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Low & Stable & Customer Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfETA}]
+\RequirementLabel{reqkFunctional}{reqfETA}
+The system shall calculate and display an Estimated Time of Arrival (ETA) with a maximum margin of error of +/- 5 minutes, utilizing current kitchen ticket volume and driver proximity. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Varies & Customer Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfPushNotif}]
+\RequirementLabel{reqkFunctional}{reqfPushNotif}
+The system shall trigger asynchronous push notifications to the user's registered device immediately upon order status transitions to 'Preparing', 'Out for Delivery', and 'Delivered'. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Customer Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfRating}]
+\RequirementLabel{reqkFunctional}{reqfRating}
+The system shall display a 1-to-5 star rating interface for both food quality and driver speed immediately following the order status changing to 'Delivered'. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Low & Stable & Customer Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfSubPlan}]
+\RequirementLabel{reqkFunctional}{reqfSubPlan}
+The system shall allow users to enroll in recurring weekly or monthly billing cycles that automatically apply a predefined percentage discount to applicable orders. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{could} & Low & Stable & Customer Group \\ \hline
+
+% ==========================================
+% CHEF REQUIREMENTS (Second Major Group)
+% ==========================================
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfOrderDisp}]
+\RequirementLabel{reqkFunctional}{reqfOrderDisp}
+The system shall display an active order queue on the kitchen interface, sorted chronologically by required preparation-completion time. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Chef Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfStatusUpd}]
+\RequirementLabel{reqkFunctional}{reqfStatusUpd}
+The system shall provide actionable UI elements for kitchen staff to transition an order's status sequentially from 'Pending' to 'Preparing' to 'Ready for Pickup'. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Chef Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfOutOfStock}]
+\RequirementLabel{reqkFunctional}{reqfOutOfStock}
+The system shall allow kitchen staff to toggle the status of specific menu items to 'Unavailable', which shall synchronously disable the item's purchase option on the customer client. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Chef Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfWasteLog}]
+\RequirementLabel{reqkFunctional}{reqfWasteLog}
+The system shall provide a data entry form for kitchen staff to record the specific ingredient ID and numerical quantity of wasted inventory items to the database. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Medium & Stable & Chef Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfRecipeView}]
+\RequirementLabel{reqkFunctional}{reqfRecipeView}
+The system shall display static text instructions and numerical ingredient portion sizes when a kitchen staff member selects a menu item from the active queue. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Medium & Stable & Chef Group \\ \hline
+
+% ==========================================
+% ADMIN / MANAGEMENT REQUIREMENTS
+% ==========================================
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfInvTrack}]
+\RequirementLabel{reqkFunctional}{reqfInvTrack}
+The system shall monitor ingredient inventory quantities and generate an automated alert to the administrative dashboard when stock falls below its pre-defined numerical threshold. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{should} & Medium & Varies & Admin Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfDispatch}]
+\RequirementLabel{reqkFunctional}{reqfDispatch}
+The system shall display a managerial map interface containing the live GPS locations and active order assignments of all currently clocked-in delivery drivers. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Admin Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfFinReport}]
+\RequirementLabel{reqkFunctional}{reqfFinReport}
+The system shall compile and allow the export of revenue data grouped by day, week, and month, categorized by menu item and geographical delivery zone. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Admin Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfMenuCtrl}]
+\RequirementLabel{reqkFunctional}{reqfMenuCtrl}
+The system shall allow users with 'Administrator' privileges to modify menu item text and numerical prices, propagating changes to the customer database within 60 seconds. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Admin Group \\ \hline
+
+\begin{reqkFunctional}[\RequirementName{reqkFunctional}{reqfSupport}]
+\RequirementLabel{reqkFunctional}{reqfSupport}
+The system shall provide an administrative interface to query historical order logs by Order ID and execute monetary refunds to the original payment method API. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkFunctional} 
+& & \gls{must} & High & Stable & Admin Group \\ \hline
+
+% ==========================================
+% CONSTRAINTS
+% ==========================================
+
+\begin{reqkConstraint}[\RequirementName{reqkConstraint}{reqcCrossPlat}]
+\RequirementLabel{reqkConstraint}{reqcCrossPlat}
+The customer-facing application shall be compiled and fully operational natively on iOS 15+ and Android 12+ operating system environments. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkConstraint} 
+& & \gls{must} & High & Stable & Constraints \\ \hline
+
+\begin{reqkConstraint}[\RequirementName{reqkConstraint}{reqcMaxTime}]
+\RequirementLabel{reqkConstraint}{reqcMaxTime}
+The system shall trigger a management alert if an order's time elapsed between 'Ready for Pickup' and 'Delivered' system statuses exceeds exactly 45 minutes. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkConstraint} 
+& & \gls{must} & High & Varies & Constraints \\ \hline
+
+\begin{reqkConstraint}[\RequirementName{reqkConstraint}{reqcDataPriv}]
+\RequirementLabel{reqkConstraint}{reqcDataPriv}
+The system must encrypt all user dietary, location, and transaction data at rest and in transit using AES-256 encryption to comply with standard data privacy regulations. \newline
+\textbf{Clarity:} High \newline
+\textbf{Verifiability:} High
+\end{reqkConstraint} 
+& & \gls{must} & High & Stable & Constraints \\ \hline
+\end{longtable}

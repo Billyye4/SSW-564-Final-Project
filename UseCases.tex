@@ -1,0 +1,328 @@
+\chapter{Use Cases \\
+\small{\textit{-- Billy Ye and Vincent Sun (with assistance from Gemini)}}}
+\index{use cases} 
+\index{Chapter!Use Cases}
+\label{Chapter::Use Cases}
+
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{|c|p{7.5cm}|c|p{4cm}|}
+\caption{User Requirements Table}
+\label{tab:user_requirements} \\
+\hline
+\textbf{Req ID} & \textbf{User Requirement Statement} & \textbf{Priority} & \textbf{Linked Use Case} \\ \hline
+\endfirsthead
+
+\multicolumn{4}{c}
+{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+\hline
+\textbf{Req ID} & \textbf{User Requirement Statement} & \textbf{Priority} & \textbf{Linked Use Case} \\ \hline
+\endhead
+
+\hline \multicolumn{4}{|r|}{{Continued on next page}} \\ \hline
+\endfoot
+
+\hline
+\endlastfoot
+
+\textbf{UR-01} & The system shall allow users to specify allergies and dietary preferences during registration. & Must & \hyperref[tab:use_case_mapping]{UC-01} \\ \hline
+\textbf{UR-02} & The system shall automatically filter or label menu items based on the user's saved dietary profile. & Must & \hyperref[tab:use_case_mapping]{UC-01} \\ \hline
+\textbf{UR-03} & The system shall provide a live map view showing the driver's location once the order is out for delivery. & Should & \hyperref[tab:use_case_mapping]{UC-02} \\ \hline
+\textbf{UR-04} & The system shall allow kitchen staff to update the status of an order (e.g., "Preparing," "Ready for Pickup"). & Must & \hyperref[tab:use_case_mapping]{UC-03} \\ \hline
+\textbf{UR-05} & The system shall prompt the user to rate the meal quality and delivery speed after the order is completed. & Could & \hyperref[tab:use_case_mapping]{UC-04} \\ \hline
+\textbf{UR-06} & The system shall include a way for the customer to contact the delivery driver regarding their delivery. & Should & \hyperref[tab:use_case_mapping]{UC-05} \\ \hline
+\textbf{UR-07} & The system shall allow users to apply promotion codes and ads that offer discounts for featured items. & Could & \hyperref[tab:use_case_mapping]{UC-06} \\ \hline
+\textbf{UR-08} & The system shall include an option to cancel an active order if a valid reason is provided. & Must & \hyperref[tab:use_case_mapping]{UC-07} \\ \hline
+\textbf{UR-09} & The system shall allow kitchen staff to toggle specific menu items to 'Unavailable' to synchronously disable purchases. & Must & \hyperref[tab:use_case_mapping]{UC-08} \\ \hline
+\textbf{UR-10} & The system shall display a managerial map interface containing the live GPS locations of all active delivery drivers. & Would & \hyperref[tab:use_case_mapping]{UC-09} \\ \hline
+\end{longtable}
+
+\section{Use Cases}
+
+\begin{figure}[H]
+\centering
+\psfrag{ucWHW}
+\scalebox{\includegraphics[scale=1]{eps/UseCases/Chapter_7_Use_Case_Diagram.eps}}
+\caption{\FigureLabel{Use Case Diagram} Use Case Diagram}
+\end{figure}
+
+\vspace{0.5cm}
+\subsection*{UC-01: Manage Dietary Profile}
+\label{UC-01}
+\textbf{a. Name:} UC-01: Manage Dietary Profile\\
+\textbf{b. Brief Description:} The customer specifies dietary preferences, and the system automatically filters or labels menu items based on the user's saved dietary profile.\\
+\textbf{c. Actors:} Customer\\
+\textbf{d. Basic Flow:}
+\begin{enumerate}
+    \item The Customer navigates to their profile settings.
+    \item The Customer selects specific allergies and dietary preferences.
+    \item The Customer saves the profile changes.
+    \item The system updates the Customer's profile in the database.
+    \item The system automatically filters or labels menu items on the ordering screen to match the saved profile.
+\end{enumerate}
+\textbf{e. Alternate Flows:}
+\begin{itemize}
+    \item \textit{Alternate Flow 1 (No preferences selected):} If the Customer clears all dietary preferences, the system updates the profile and displays the full, unfiltered menu.
+\end{itemize}
+\textbf{f. Pre-Conditions:} The Customer must be logged into their account.\\
+\textbf{g. Post-Conditions:} The Customer's dietary profile is updated, and the menu interface reflects these preferences.\\
+\textbf{h. Special Requirements:} Dietary filtering must be highly accurate to prevent health hazards.
+
+\begin{figure}[H]
+\centering
+\psfrag{ucWHW}
+\scalebox{\includegraphics[scale=1 ]{eps/UseCases/UC_01.eps}}
+\caption{\FigureLabel{Use Case 01} Use Case 01}
+\end{figure}
+
+\vspace{0.5cm}
+\subsection*{UC-02: Track Active Order}
+\label{UC-02}
+\textbf{a. Name:} UC-02: Track Active Order\\
+\textbf{b. Brief Description:} The customer views a live map showing the delivery driver's location once the order is out for delivery.\\
+\textbf{c. Actors:} Customer\\
+\textbf{d. Basic Flow:}
+\begin{enumerate}
+    \item The Customer opens their active order screen.
+    \item The system verifies the order status is "Out for Delivery."
+    \item The system retrieves the live GPS location of the assigned Delivery Driver.
+    \item The system renders a live map displaying the driver's current location and estimated time of arrival (ETA).
+\end{enumerate}
+\textbf{e. Alternate Flows:}
+\begin{itemize}
+    \item \textit{Alternate Flow 1 (GPS signal lost):} If the Delivery Driver's GPS connection drops, the system displays the last known location and alerts the Customer that live tracking is temporarily unavailable.
+\end{itemize}
+\textbf{f. Pre-Conditions:} The order must be marked as "Out for Delivery" and a driver must be assigned with an active GPS device.\\
+\textbf{g. Post-Conditions:} The Customer successfully views the real-time location of their delivery.\\
+\textbf{h. Special Requirements:} Continuous real-time GPS tracking integration is required.
+
+\begin{figure}[H]
+\centering
+\psfrag{ucWHW}
+\scalebox{\includegraphics[scale=1]{eps/UseCases/UC_02.eps}}
+\caption{\FigureLabel{Use Case 02} Use Case 02}
+\end{figure}
+
+\vspace{0.5cm}
+\subsection*{UC-03: Update Order Status}
+\label{UC-03}
+\textbf{a. Name:} UC-03: Update Order Status\\
+\textbf{b. Brief Description:} Kitchen staff updates the progression status of an order (e.g., "Preparing," "Ready for Pickup") to keep the system and customer informed.\\
+\textbf{c. Actors:} Kitchen Staff\\
+\textbf{d. Basic Flow:}
+\begin{enumerate}
+    \item Kitchen Staff logs into the kitchen display system.
+    \item Kitchen Staff views the queue of active orders.
+    \item Kitchen Staff selects a specific order and updates its status (e.g., from "Received" to "Preparing").
+    \item The system immediately updates the central database with the new status.
+    \item The system pushes a status update notification to the Customer's device.
+\end{enumerate}
+\textbf{e. Alternate Flows:}
+\begin{itemize}
+    \item \textit{Alternate Flow 1 (Order delayed):} If an issue arises in the kitchen, Kitchen Staff can update the status to "Delayed," and the system will automatically prompt the Customer with a revised ETA.
+\end{itemize}
+\textbf{f. Pre-Conditions:} Kitchen Staff must have active system access, and there must be an active order in the queue.\\
+\textbf{g. Post-Conditions:} The order status is accurately updated across the database and user interfaces.\\
+\textbf{h. Special Requirements:} Immediate synchronization between the kitchen display system and the customer-facing application.
+
+\begin{figure}[H]
+\centering
+\psfrag{ucWHW}
+\scalebox{\includegraphics[scale=1]{eps/UseCases/UC_03.eps}}
+\caption{\FigureLabel{Use Case 03} Use Case 03}
+\end{figure}
+
+\vspace{0.5cm}
+\subsection*{UC-04: Post-Delivery Review}
+\label{UC-04}
+\textbf{a. Name:} UC-04: Post-Delivery Review\\
+\textbf{b. Brief Description:} The system prompts the customer to rate the meal quality and delivery speed after an order is completed.\\
+\textbf{c. Actors:} Customer\\
+\textbf{d. Basic Flow:}
+\begin{enumerate}
+    \item The delivery driver marks the order as "Delivered."
+    \item The system triggers a push notification asking the Customer for feedback.
+    \item The Customer inputs a star rating (1-5) for meal quality and delivery speed.
+    \item The Customer submits the review.
+    \item The system saves the review to the database.
+\end{enumerate}
+\textbf{e. Alternate Flows:}
+\begin{itemize}
+    \item \textit{Alternate Flow 1 (Customer Dismisses Prompt):} The Customer clicks "Skip". The system dismisses the pop-up but leaves a "Leave a Review" button in the order history.
+\end{itemize}
+\textbf{f. Pre-Conditions:} The order must be successfully completed and marked as delivered.\\
+\textbf{g. Post-Conditions:} The system stores the customer's ratings.\\
+\textbf{h. Special Requirements:} None.
+
+\begin{figure}[H]
+\centering
+\psfrag{ucWHW}
+\scalebox{\includegraphics[scale=1]{eps/UseCases/UC_04.eps}}
+\caption{\FigureLabel{Use Case 04} Use Case 04}
+\end{figure}
+
+\vspace{0.5cm}
+\subsection*{UC-05: Contact Delivery Driver}
+\label{UC-05}
+\textbf{a. Name:} UC-05: Contact Delivery Driver\\
+\textbf{b. Brief Description:} The customer can contact their assigned delivery driver to provide additional instructions or inquire about delays.\\
+\textbf{c. Actors:} Customer, Delivery Driver\\
+\textbf{d. Basic Flow:}
+\begin{enumerate}
+    \item The Customer opens their active order screen.
+    \item The Customer clicks the "Contact Driver" button.
+    \item The system opens a secure, masked chat interface.
+    \item The Customer sends a message (e.g., a gate code).
+    \item The system routes the message to the Driver's device.
+\end{enumerate}
+\textbf{e. Alternate Flows:}
+\begin{itemize}
+    \item \textit{Alternate Flow 1 (Driver is driving):} If the Driver is in motion, the system auto-replies to the Customer stating the Driver is driving and will check the message safely.
+\end{itemize}
+\textbf{f. Pre-Conditions:} The order must be active, and a driver must be assigned.\\
+\textbf{g. Post-Conditions:} The Customer and Driver successfully exchange information.\\
+\textbf{h. Special Requirements:} A phone number masking service or in-app chat system is required.
+
+\begin{figure}[H]
+\centering
+\psfrag{ucWHW}
+\scalebox{\includegraphics[scale=1]{eps/UseCases/UC_05.eps}}
+\caption{\FigureLabel{Use Case 05} Use Case 05}
+\end{figure}
+
+\vspace{0.5cm}
+\subsection*{UC-06: Apply Promotional Code}
+\label{UC-06}
+\textbf{a. Name:} UC-06: Apply Promotional Code\\
+\textbf{b. Brief Description:} The customer applies a promotional code to receive a discount on featured items during checkout.\\
+\textbf{c. Actors:} Customer\\
+\textbf{d. Basic Flow:}
+\begin{enumerate}
+    \item The Customer navigates to the checkout screen.
+    \item The Customer enters a string into the "Promo Code" field and clicks "Apply."
+    \item The system validates the code against the database.
+    \item The system calculates the discount amount and updates the order total.
+\end{enumerate}
+\textbf{e. Alternate Flows:}
+\begin{itemize}
+    \item \textit{Alternate Flow 1 (Invalid Code):} If the Customer enters an invalid code, the system displays an error message and the total remains unchanged.
+\end{itemize}
+\textbf{f. Pre-Conditions:} The Customer must have at least one item in their cart.\\
+\textbf{g. Post-Conditions:} The order total is reduced by the promotional value.\\
+\textbf{h. Special Requirements:} Secure validation to prevent unauthorized reuse.
+
+\begin{figure}[H]
+\centering
+\psfrag{ucWHW}
+\scalebox{\includegraphics[scale=1]{eps/UseCases/UC_06.eps}}
+\caption{\FigureLabel{Use Case 06} Use Case 06}
+\end{figure}
+
+\vspace{0.5cm}
+\subsection*{UC-07: Cancel Order}
+\label{UC-07}
+\textbf{a. Name:} UC-07: Cancel Order\\
+\textbf{b. Brief Description:} The customer can cancel an active order before it is prepared, provided they supply a valid reason.\\
+\textbf{c. Actors:} Customer\\
+\textbf{d. Basic Flow:}
+\begin{enumerate}
+    \item The Customer navigates to their active order screen.
+    \item The Customer clicks "Cancel Order."
+    \item The system prompts the Customer to select a cancellation reason.
+    \item The Customer selects a reason and confirms the cancellation.
+    \item The system withdraws order from kitchen system and initiates a refund.
+\end{enumerate}
+\textbf{e. Alternate Flows:}
+\begin{itemize}
+    \item \textit{Alternate Flow 1 (Order already preparing):} If the Kitchen Staff has already marked the order as "Preparing", the system denies the cancellation and prompts the Customer to contact Support.
+\end{itemize}
+\textbf{f. Pre-Conditions:} The Customer must have an active order not yet in the "Preparing" phase.\\
+\textbf{g. Post-Conditions:} The order is marked as "Cancelled," and the charge is reversed.\\
+\textbf{h. Special Requirements:} Immediate synchronization with the kitchen display system.
+
+\begin{figure}[H]
+\centering
+\psfrag{ucWHW}
+\scalebox{\includegraphics[scale=1]{eps/UseCases/UC_07.eps}}
+\caption{\FigureLabel{Use Case 07} Use Case 07}
+\end{figure}
+
+\vspace{0.5cm}
+\subsection*{UC-08: Manage Menu Item Availability}
+\label{UC-08}
+\textbf{a. Name:} UC-08: Manage Menu Item Availability\\
+\textbf{b. Brief Description:} Kitchen staff can toggle specific menu items to 'Unavailable' to instantly prevent customers from ordering out-of-stock items.\\
+\textbf{c. Actors:} Kitchen Staff\\
+\textbf{d. Basic Flow:}
+\begin{enumerate}
+    \item Kitchen Staff logs into the restaurant management portal.
+    \item Kitchen Staff navigates to the "Menu Management" tab.
+    \item Kitchen Staff locates an out-of-stock item and toggles it to "Unavailable."
+    \item The system immediately updates the central database.
+    \item The system greys out the item on the customer-facing app.
+\end{enumerate}
+\textbf{e. Alternate Flows:}
+\begin{itemize}
+    \item \textit{Alternate Flow 1 (Item in cart):} If a Customer tries to check out with an unavailable item, the system prevents checkout and prompts them to remove it.
+\end{itemize}
+\textbf{f. Pre-Conditions:} Kitchen Staff must have administrative permissions.\\
+\textbf{g. Post-Conditions:} The menu accurately reflects current kitchen inventory.\\
+\textbf{h. Special Requirements:} Real-time database updates to push menu changes instantly.
+
+\begin{figure}[H]
+\centering
+\psfrag{ucWHW}
+\scalebox{\includegraphics[scale=1]{eps/UseCases/UC_08.eps}}
+\caption{\FigureLabel{Use Case 08} Use Case 08}
+\end{figure}
+
+\vspace{0.5cm}
+\subsection*{UC-09: Managerial Fleet Tracking}
+\label{UC-09}
+\textbf{a. Name:} UC-09: Managerial Fleet Tracking\\
+\textbf{b. Brief Description:} The system provides managers with a centralized map to monitor the live locations of all active delivery drivers.\\
+\textbf{c. Actors:} Manager\\
+\textbf{d. Basic Flow:}
+\begin{enumerate}
+    \item The Manager logs into the administrative dashboard.
+    \item The Manager selects the "Fleet Tracking" module.
+    \item The system renders a city-wide map interface.
+    \item The system plots live GPS pins for every active delivery driver.
+    \item The Manager clicks on a specific driver's pin to view their assignment.
+\end{enumerate}
+\textbf{e. Alternate Flows:}
+\begin{itemize}
+    \item \textit{Alternate Flow 1 (Driver goes offline):} If a driver loses GPS connection, their pin turns grey and displays the timestamp of their last known location.
+\end{itemize}
+\textbf{f. Pre-Conditions:} The Manager must have administrative access.\\
+\textbf{g. Post-Conditions:} The Manager has total visibility over logistics.\\
+\textbf{h. Special Requirements:} High-capacity data handling to track multiple GPS streams.
+
+\begin{figure}[H]
+\centering
+\psfrag{ucWHW}
+\scalebox{\includegraphics[scale=1]{eps/UseCases/UC_09.eps}}
+\caption{\FigureLabel{Use Case 09} Use Case 09}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Use Case to Requirement Mapping}
+\label{tab:use_case_mapping}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{8.5cm}|p{4cm}|}
+\hline
+\textbf{Use Case ID and Description} & \textbf{Covered Requirement(s)} \\ \hline
+\textbf{UC-01: Manage Dietary Profile} - Customer specifies dietary preferences; system automatically filters menu items. & \hyperref[tab:user_requirements]{UR-01}, \hyperref[tab:user_requirements]{UR-02} \\ \hline
+\textbf{UC-02: Track Active Order} - Customer views live map of delivery driver's location. & \hyperref[tab:user_requirements]{UR-03} \\ \hline
+\textbf{UC-03: Update Order Status} - Kitchen staff updates order progression (e.g., "Preparing"). & \hyperref[tab:user_requirements]{UR-04} \\ \hline
+\textbf{UC-04: Post-Delivery Review} - Customer rates meal quality and delivery speed. & \hyperref[tab:user_requirements]{UR-05} \\ \hline
+\textbf{UC-05: Contact Delivery Driver} - Customer securely contacts driver regarding active delivery. & \hyperref[tab:user_requirements]{UR-06} \\ \hline
+\textbf{UC-06: Apply Promotional Code} - Customer applies discount codes to featured items during checkout. & \hyperref[tab:user_requirements]{UR-07} \\ \hline
+\textbf{UC-07: Cancel Order} - Customer cancels an active order before preparation by providing a valid reason. & \hyperref[tab:user_requirements]{UR-08} \\ \hline
+\textbf{UC-08: Manage Menu Item Availability} - Kitchen staff toggles out-of-stock items to 'Unavailable'. & \hyperref[tab:user_requirements]{UR-09} \\ \hline
+\textbf{UC-09: Managerial Fleet Tracking} - Manager monitors live driver locations and active assignments. & \hyperref[tab:user_requirements]{UR-10} \\ \hline
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\noindent \textbf{Note references:} The use case reference command does not work properly so we used another way.

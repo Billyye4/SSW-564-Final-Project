@@ -1,0 +1,69 @@
+\chapter{Quality Attributes Scenarios \\
+\small{\textit{-- Billy Ye and Vincent Sun}}}
+\index{quality attributes} 
+\index{Chapter!Quality Attributes}
+\label{Chapter::Quality Attributes}
+
+\section{Quality Attributes}
+\begin{enumerate}
+    \item \textbf{Security:} The system shall lock an account for 1 hour after 5 consecutive attempts of unsuccessful login in a period of 5 minutes.
+    \begin{enumerate}[label=\roman*.]
+        \item \textbf{Stimulus Source:} An unauthorized user, script, or malicious bot.
+        \item \textbf{Stimulus:} Attempts to log into a single account using incorrect credentials 5 consecutive times within a 5-minute window.
+        \item \textbf{Artifact:} The system's authentication module and user account database.
+        \item \textbf{Environment:} The system is running under normal operations and is accessible via the public internet.
+        \item \textbf{Response:} The system detects the threshold of failed attempts, denies further login attempts for that specific account, and logs the security event.
+        \item \textbf{Measure:} The account is locked for exactly 1 hour with a 100\% enforcement rate before normal login capabilities are restored.
+        \item \textbf{Architectural Tactics:} \textbf{Limit Access} (temporarily revoke authentication privileges for the targeted account to stop brute-force guessing) and \textbf{Audit} (maintain a secure, centralized log of the failed attempts and the lockout event for monitoring).
+    \end{enumerate}
+    \item \textbf{Performance:} The system shall update the delivery driver’s live GPS location on the customer's active order screen within 3 seconds of receiving the signal 95\% of the time.
+    \begin{enumerate}[label=\roman*.]
+        \item \textbf{Stimulus Source:} The delivery driver's mobile device (GPS module).
+        \item \textbf{Stimulus:} The device transmits a new GPS location coordinate to the server during an active delivery route.
+        \item \textbf{Artifact:} The managerial fleet tracking module and the customer-facing active order map UI.
+        \item \textbf{Environment:} Normal system operation during active delivery hours with a stable network connection.
+        \item \textbf{Response:} The system processes the incoming coordinate data, routes it to the specific customer's active session, and dynamically shifts the driver's pin on the live map.
+        \item \textbf{Measure:} The updated location pin is rendered on the customer's screen within 3 seconds of the initial transmission, successfully occurring 95\% of the time.
+        \item \textbf{Architectural Tactics:} \textbf{Increase Available Resources} (utilize a dedicated WebSocket server for real-time location streaming) and \textbf{Reduce Overhead} (transmit only the raw X/Y coordinates rather than the entire order payload).
+    \end{enumerate}
+    \item \textbf{Availability:} The central order database and kitchen display system shall achieve 99.9\% uptime during peak restaurant operating hours (11:00 AM to 10:00 PM).
+    \begin{enumerate}[label=\roman*.]
+        \item \textbf{Stimulus Source:} Hardware failure, network outage, or internal software error.
+        \item \textbf{Stimulus:} The primary central order database crashes or becomes entirely unresponsive to incoming queries.
+        \item \textbf{Artifact:} The central order database and the kitchen display system.
+        \item \textbf{Environment:} Peak restaurant operating hours (11:00 AM to 10:00 PM) under high transaction load.
+        \item \textbf{Response:} The system detects the database failure, automatically routes incoming traffic to a synchronized redundant backup database, and alerts system administrators.
+        \item \textbf{Measure:} The failover process completes in under 10 seconds, ensuring no committed order data is lost and maintaining the 99.9\% overall uptime guarantee.
+        \item \textbf{Architectural Tactics:} \textbf{Heartbeat} (to continuously monitor the health of the primary database server) and \textbf{Active/Passive Redundancy} (maintaining a synchronized standby database ready to take over upon failure).
+    \end{enumerate}
+    \item \textbf{Usability:} A new customer shall be able to configure their dietary preferences, filter the menu, and place their first order in under 3 minutes without requiring a tutorial or external assistance.
+    \begin{enumerate}[label=\roman*.]
+        \item \textbf{Stimulus Source:} A new customer using the application for the first time.
+        \item \textbf{Stimulus:} The user attempts to set dietary preferences, apply menu filters, and complete their first food order.
+        \item \textbf{Artifact:} The customer-facing application interface (Mobile/Web UI).
+        \item \textbf{Environment:} Normal operating conditions.
+        \item \textbf{Response:} The system presents a clear, intuitive onboarding flow and menu filtering system, allowing the user to seamlessly navigate the choices and checkout process.
+        \item \textbf{Measure:} The user successfully places the order in under 3 minutes without utilizing a help center, tutorial, or customer support.
+        \item \textbf{Architectural Tactics:} \textbf{Maintain a User Model} (store explicit preferences and implicitly learn from behavior to automatically filter menus) and \textbf{Provide User Feedback} (immediate visual confirmations during the checkout flow).
+    \end{enumerate}
+    \item \textbf{Scalability:} The system shall successfully process up to 500 concurrent order placements per minute without exceeding a 2-second average transaction response time.
+    \begin{enumerate}[label=\roman*.]
+        \item \textbf{Stimulus Source:} Increasing volume of concurrent customers.
+        \item \textbf{Stimulus:} Customers place up to 500 food orders per minute.
+        \item \textbf{Artifact:} The central order processing system and order database.
+        \item \textbf{Environment:} High-load conditions during peak meal times (e.g., a Friday night dinner rush).
+        \item \textbf{Response:} The system dynamically allocates necessary computing resources to process incoming requests and securely record the transactions.
+        \item \textbf{Measure:} The system successfully processes all incoming orders with an average transaction response time of 2 seconds or less.
+        \item \textbf{Architectural Tactics:} \textbf{Load Balancing} (distribute incoming order requests across multiple server instances) and \textbf{Horizontal Scaling} (automatically provision additional server instances when the system detects a spike).
+    \end{enumerate}
+    \item \textbf{Reliability:} The system shall synchronize order status updates (e.g., from "Preparing" to "Ready for Pickup") between the kitchen staff UI and the customer application with less than a 0.1\% failure rate.
+    \begin{enumerate}[label=\roman*.]
+        \item \textbf{Stimulus Source:} Kitchen staff member.
+        \item \textbf{Stimulus:} The staff member updates the progression status of an active order on their display.
+        \item \textbf{Artifact:} The synchronization service between the kitchen display system, the backend database, and the customer app.
+        \item \textbf{Environment:} Normal operating conditions, potentially experiencing minor network fluctuations typical in a commercial kitchen environment.
+        \item \textbf{Response:} The system captures the state change, securely logs it, and pushes the update to the customer's active order screen.
+        \item \textbf{Measure:} Status updates are synchronized successfully with less than a 0.1\% failure rate.
+        \item \textbf{Architectural Tactics:} \textbf{Retry Mechanism} (automatically queue and retry transmission if a network drop prevents the update) and \textbf{Active Redundancy} (deploy backup instances of the synchronization service to take over if the primary fails).
+    \end{enumerate} 
+\end{enumerate}

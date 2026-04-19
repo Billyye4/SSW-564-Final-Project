@@ -1,0 +1,119 @@
+\chapter{Requirements Management \\
+\small{\textit{-- Billy Ye and Vincent Sun}}
+\index{requirements management} 
+\index{Chapter!Requirements Management}
+\label{Chapter::RequirementsManagement}}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{png/Jira_Dashboard.png}
+    \caption{Jira task tracker utilized for documenting, assigning, and monitoring the progress of system requirements.}
+    \label{fig:Jira Dashboard}
+\end{figure}
+
+
+\section*{Quality Attributes Review}
+
+\textit{Note: The following evaluations regarding the verifiability and ambiguity of each original requirement, as well as the suggested improvements, represent the assessments and modifications provided by the AI assistant (Gemini).}
+
+\subsection*{1. Security}
+\textbf{Original Requirement:} "The system shall lock an account for 1 hour after 5 consecutive attempts of unsuccessful login in a period of 5 minutes."
+
+\begin{itemize}
+    \item \textbf{Verifiable \& Unambiguous?}
+    \begin{itemize}
+        \item \textit{Verifiable}: Yes. This can be easily tested by deliberately failing 5 logins within the timeframe and timing the lockout period.
+        \item \textit{Unambiguous}: Mostly yes, but slightly ambiguous regarding how the 5-minute window is calculated. 
+    \end{itemize}
+    \item \textbf{AI Improvement \& Comment}
+    \begin{itemize}
+        \item \textit{Did the AI improve the requirement?} Yes.
+        \item \textit{How it was improved:} Gemini added the term "rolling" to the 5-minute window to eliminate ambiguity about when the timer starts or resets.
+        \item \textit{Improved Requirement:} "The system shall lock an account for exactly 1 hour after 5 consecutive unsuccessful login attempts within a \textbf{rolling} 5-minute window."
+    \end{itemize}
+\end{itemize}
+
+\subsection*{2. Performance}
+\textbf{Original Requirement:} "The system shall update the delivery driver’s live GPS location on the customer's active order screen within 3 seconds of receiving the signal 95\% of the time."
+
+\begin{itemize}
+    \item \textbf{Verifiable \& Unambiguous?}
+    \begin{itemize}
+        \item \textit{Verifiable}: Yes. Automated testing can measure the latency between signal receipt and UI rendering to ensure it meets the 3-second rule.
+        \item \textit{Unambiguous}: Slightly ambiguous. The "95\% of the time" metric lacks a defined measurement period (e.g., per day, per month, per individual delivery).
+    \end{itemize}
+    \item \textbf{AI Improvement \& Comment}
+    \begin{itemize}
+        \item \textit{Did the AI improve the requirement?} Yes.
+        \item \textit{How it was improved:} Gemini specified the timeframe over which the 95\% success rate is measured to ensure consistent testing.
+        \item \textit{Improved Requirement:} "The system shall update the delivery driver’s live GPS location on the customer's active order screen within 3 seconds of receiving the signal 95\% of the time, \textbf{measured on a daily basis}."
+    \end{itemize}
+\end{itemize}
+
+\subsection*{3. Availability}
+\textbf{Original Requirement:} "The central order database and kitchen display system shall achieve 99.9\% uptime during peak restaurant operating hours (11:00 AM to 10:00 PM)."
+
+\begin{itemize}
+    \item \textbf{Verifiable \& Unambiguous?}
+    \begin{itemize}
+        \item \textit{Verifiable}: Yes. Standard server monitoring tools can track uptime and calculate the percentage.
+        \item \textit{Unambiguous}: Ambiguous. It does not state the timezone for the hours, nor does it define the period over which the 99.9\% is calculated (e.g., 99.9\% per week? per month?).
+    \end{itemize}
+    \item \textbf{AI Improvement \& Comment}
+    \begin{itemize}
+        \item \textit{Did the AI improve the requirement?} Yes.
+        \item \textit{How it was improved:} Gemini clarified the timezone and the evaluation period so that the metric cannot be misinterpreted.
+        \item \textit{Improved Requirement:} "The central order database and kitchen display system shall achieve 99.9\% uptime during peak restaurant operating hours (11:00 AM to 10:00 PM \textbf{local time}), \textbf{measured monthly}."
+    \end{itemize}
+\end{itemize}
+
+\subsection*{4. Usability}
+\textbf{Original Requirement:} "A new customer shall be able to configure their dietary preferences, filter the menu, and place their first order in under 3 minutes without requiring a tutorial or external assistance."
+
+\begin{itemize}
+    \item \textbf{Verifiable \& Unambiguous?}
+    \begin{itemize}
+        \item \textit{Verifiable}: Yes. This can be verified through A/B testing or user acceptance testing (UAT) with focus groups and a stopwatch.
+        \item \textit{Unambiguous}: Slightly ambiguous. "Place their first order" could mean hitting the checkout button, or it could mean successfully completing the payment gateway process. 
+    \end{itemize}
+    \item \textbf{AI Improvement \& Comment}
+    \begin{itemize}
+        \item \textit{Did the AI improve the requirement?} Yes.
+        \item \textit{How it was improved:} Gemini defined exactly what constitutes "placing an order" so testers know exactly when to stop the timer.
+        \item \textit{Improved Requirement:} "A new customer shall be able to configure their dietary preferences, filter the menu, and reach the \textbf{final checkout confirmation screen} in under 3 minutes without requiring a tutorial or external assistance."
+    \end{itemize}
+\end{itemize}
+
+\subsection*{5. Scalability}
+\textbf{Original Requirement:} "The system shall successfully process up to 500 concurrent order placements per minute without exceeding a 2-second average transaction response time."
+
+\begin{itemize}
+    \item \textbf{Verifiable \& Unambiguous?}
+    \begin{itemize}
+        \item \textit{Verifiable}: Yes. Load testing tools (like JMeter) can simulate this traffic and measure the response times.
+        \item \textit{Unambiguous}: Ambiguous phrasing. "Concurrent order placements per minute" is contradictory. "Concurrent" means at the exact same millisecond, whereas "per minute" is a rate over time. 
+    \end{itemize}
+    \item \textbf{AI Improvement \& Comment}
+    \begin{itemize}
+        \item \textit{Did the AI improve the requirement?} Yes.
+        \item \textit{How it was improved:} Gemini fixed the conflicting terminology by replacing "concurrent... per minute" with a clearer metric of system load.
+        \item \textit{Improved Requirement:} "The system shall successfully process a load of \textbf{500 order placements per minute} without exceeding a 2-second average transaction response time."
+    \end{itemize}
+\end{itemize}
+
+\subsection*{6. Reliability}
+\textbf{Original Requirement:} "The system shall synchronize order status updates (e.g., from "Preparing" to "Ready for Pickup") between the kitchen staff UI and the customer application with less than a 0.1\% failure rate."
+
+\begin{itemize}
+    \item \textbf{Verifiable \& Unambiguous?}
+    \begin{itemize}
+        \item \textit{Verifiable}: Yes. System logs can track the total number of status updates sent versus those that failed to reach the customer application.
+        \item \textit{Unambiguous}: Ambiguous. The definition of a "failure" is missing. Is a failure an update that drops entirely, or is an update that takes 5 minutes to synchronize also considered a failure?
+    \end{itemize}
+    \item \textbf{AI Improvement \& Comment}
+    \begin{itemize}
+        \item \textit{Did the AI improve the requirement?} Yes.
+        \item \textit{How it was improved:} Gemini defined what constitutes a "failure" so developers and testers know exactly what they are measuring against.
+        \item \textit{Improved Requirement:} "The system shall synchronize order status updates between the kitchen staff UI and the customer application with less than a 0.1\% failure rate, \textbf{where a failure is defined as an update taking longer than 5 seconds or failing to deliver entirely}."
+    \end{itemize}
+\end{itemize}
